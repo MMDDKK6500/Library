@@ -12,7 +12,8 @@ struct RootView: View {
     @State private var theme = ThemeViewModel()
     
     var body: some View {
-        BookListView(theme: theme)
+        BookListView()
+            .environment(theme)
     }
 }
 

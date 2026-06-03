@@ -6,16 +6,21 @@
 //
 
 import SwiftUI
+import Combine
 
 struct BookDetailView: View {
     
-    var theme: ThemeViewModel
+    @Environment(ThemeViewModel.self) var theme: ThemeViewModel?
     
     var body: some View {
-        Color(theme.isDarkMode ? .black : .white)
+        if let theme = theme {
+            Color(theme.isDarkMode ? .black : .white)
+        } else {
+            Color(.white)
+        }
     }
 }
 
 #Preview {
-//    BookDetailView()
+    BookDetailView()
 }

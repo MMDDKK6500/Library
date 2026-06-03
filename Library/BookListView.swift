@@ -6,16 +6,17 @@
 //
 
 import SwiftUI
+import Combine
 
 struct BookListView: View {
     
-    var theme: ThemeViewModel
+    @Environment(ThemeViewModel.self) var theme: ThemeViewModel
     
     var body: some View {
-        BookDetailView(theme: theme)
+        BookDetailView()
     }
 }
 
-#Preview {
+//#Preview {
 //    BookListView()
-}
+//}
